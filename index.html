@@ -121,7 +121,6 @@ h1,h2,h3,p{margin:0}
 #invitation .visual{grid-column:6/13;position:relative;margin-right:calc(-1 * var(--gutter))}
 #invitation .visual figure{margin:0;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,9% 100%,0 88%)}
 #invitation .visual img.photo{width:100%;aspect-ratio:16/10.5;object-fit:cover}
-.cut-tea{position:absolute;left:-13%;bottom:-44%;width:min(38%,330px);filter:drop-shadow(0 30px 44px rgba(28,25,21,.38));z-index:3}
 .sign{display:flex;align-items:center;gap:16px;padding-top:22px;border-top:1px solid var(--paper-line)}
 
 /* committee */
@@ -134,6 +133,9 @@ h1,h2,h3,p{margin:0}
 .row i{font-family:var(--f-display);font-style:italic;font-weight:300;color:var(--on-ink-muted);font-size:15px}
 .row h3{font-family:var(--f-display);font-weight:400;font-size:clamp(1.6rem,3.2vw,3rem);letter-spacing:-.02em;line-height:1.05;transition:transform .5s var(--ease)}
 .row:hover h3{transform:translateX(14px)}
+.row.member h3{font-size:clamp(1.45rem,2.5vw,2.3rem)}
+.role{text-align:right;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.role span{display:block;margin-top:6px;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--on-ink-muted)}
 .band{position:relative;margin-top:clamp(70px,10vw,140px);height:clamp(300px,52vw,720px);overflow:hidden;clip-path:polygon(0 9%,100% 0,100% 91%,0 100%)}
 .band img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover}
 .band p{position:absolute;left:max(var(--gutter),env(safe-area-inset-left,0px));bottom:16%;font-family:var(--f-display);font-size:clamp(1.8rem,4.6vw,4.6rem);letter-spacing:-.03em;line-height:.95;text-shadow:0 2px 30px rgba(0,0,0,.5)}
@@ -192,9 +194,10 @@ h1,h2,h3,p{margin:0}
 #contact h2{font-size:clamp(3.2rem,11vw,11rem)}
 .contact-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px;margin-top:clamp(40px,6vw,90px)}
 .contact-grid>div{display:flex;flex-direction:column;gap:12px}
-.contact-grid .c1{grid-column:1/6}
-.contact-grid .c2{grid-column:7/13}
-.web{font-family:var(--f-display);font-size:clamp(1.5rem,3vw,2.6rem);letter-spacing:-.02em;text-decoration:none;background:linear-gradient(var(--amber),var(--amber)) left bottom/100% 1px no-repeat;padding-bottom:6px;align-self:flex-start;transition:background-size .5s var(--ease)}
+.contact-grid .c1{grid-column:1/5}
+.contact-grid .c2{grid-column:5/9}
+.contact-grid .c3{grid-column:9/13}
+.web{font-family:var(--f-display);font-size:clamp(1.2rem,1.7vw,1.5rem);letter-spacing:-.02em;text-decoration:none;background:linear-gradient(var(--amber),var(--amber)) left bottom/100% 1px no-repeat;padding-bottom:6px;align-self:flex-start;transition:background-size .5s var(--ease)}
 .web:hover{background-size:0 1px;background-position:right bottom}
 .site-foot{background:var(--ink);border-top:1px solid var(--ink-line)}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-block:28px;font-size:12px;letter-spacing:.06em;color:var(--on-ink-muted)}
@@ -221,9 +224,8 @@ dialog.film button{position:absolute;right:0;top:-44px;background:none;border:0;
   .hero-side img{width:120px}
   .hero-gull{top:9%;right:-6%;width:66vw}
   .scroll-cue{display:none}
-  #invitation .copy,#invitation .visual,#committee .head,#committee .rows,#registration .reg,#registration .acc,.contact-grid .c1,.contact-grid .c2{grid-column:1/13}
+  #invitation .copy,#invitation .visual,#committee .head,#committee .rows,#registration .reg,#registration .acc,.contact-grid .c1,.contact-grid .c2,.contact-grid .c3{grid-column:1/13}
   #invitation .visual{margin-top:50px}
-  .cut-tea{left:4%;bottom:-20%;width:40%}
   #committee .head{position:static;margin-bottom:40px}
   .story{min-height:0;padding-block:90px;row-gap:36px}
   .story-media,.story-copy{grid-column:1/13}
@@ -285,8 +287,9 @@ dialog.film button{position:absolute;right:0;top:-44px;background:none;border:0;
 #registration.paper .btn{color:var(--on-paper);border-color:#c4560b}
 #registration.paper .btn::before{background:#c4560b}
 #registration.paper .btn:hover{color:var(--paper)}
-.person{font-family:var(--f-display);font-size:clamp(1.9rem,3.4vw,3rem);letter-spacing:-.02em;line-height:1.05;margin-bottom:6px}
-.reach{font-size:clamp(1.05rem,1.5vw,1.3rem);text-decoration:none;align-self:flex-start;padding-block:6px;background:linear-gradient(var(--amber),var(--amber)) left bottom/100% 1px no-repeat;transition:background-size .5s var(--ease)}
+.person{font-family:var(--f-display);font-size:clamp(1.35rem,1.9vw,1.7rem);letter-spacing:-.02em;line-height:1.1}
+.org{font-size:14px;color:var(--on-ink-muted);margin-bottom:4px}
+.reach{font-size:clamp(1rem,1.15vw,1.08rem);text-decoration:none;align-self:flex-start;padding-block:6px;background:linear-gradient(var(--amber),var(--amber)) left bottom/100% 1px no-repeat;transition:background-size .5s var(--ease)}
 .reach:hover{background-size:0 1px;background-position:right bottom}
 
 /* ---------- phones and small tablets ---------- */
@@ -296,6 +299,7 @@ dialog.film button{position:absolute;right:0;top:-44px;background:none;border:0;
 @media (max-width:900px){
   .row{grid-template-columns:auto minmax(0,1fr);row-gap:10px}
   .row .soon{grid-column:2}
+  .row .role{grid-column:2;text-align:left}
   .row:hover h3{transform:none}
   .foot-in{flex-direction:column;align-items:flex-start}
 }
@@ -473,7 +477,6 @@ main section[id]{scroll-margin-top:56px}
     </div>
     <div class="visual">
       <figure data-reveal="mask"><img class="photo" src="assets/bridge-dawn.webp" alt="The Bosphorus Bridge at sunrise, seen from the air" width="1920" height="1080" loading="lazy"></figure>
-      <img class="cut-tea" src="assets/cut-tea.webp" alt="A glass of Turkish tea on its saucer" width="700" height="657" loading="lazy">
     </div>
   </div>
 </section>
@@ -485,12 +488,14 @@ main section[id]{scroll-margin-top:56px}
     <div class="head">
       <p class="chapter-no" data-reveal="left">02</p>
       <h2 class="display" data-lines><span class="line"><span>Committee</span></span></h2>
-      <p class="lede muted" data-reveal="up" style="margin-top:26px">Committee members will be listed here once they are announced.</p>
+      <p class="lede muted" data-reveal="up" style="margin-top:26px">LES Türkiye Executive Board 2024–2027</p>
     </div>
     <div class="rows">
-      <div class="row" data-reveal="up"><i>i.</i><h3>Organising Committee</h3><span class="soon">To be announced</span></div>
-      <div class="row" data-reveal="up"><i>ii.</i><h3>Scientific Committee</h3><span class="soon">To be announced</span></div>
-      <div class="row" data-reveal="up"><i>iii.</i><h3>Conference Secretariat</h3><span class="soon">To be announced</span></div>
+      <div class="row member" data-reveal="up"><i>i.</i><h3>Hande Hançar</h3><p class="role">President<span>Partner, Gün + Partners</span></p></div>
+      <div class="row member" data-reveal="up"><i>ii.</i><h3>Güler Ayyıldız Dalma</h3><p class="role">Secretary General<span>IP Manager, Arçelik</span></p></div>
+      <div class="row member" data-reveal="up"><i>iii.</i><h3>İdil Buse Kök Hazer</h3><p class="role">Treasurer<span>Director, METU TTO</span></p></div>
+      <div class="row member" data-reveal="up"><i>iv.</i><h3>Murat İdal</h3><p class="role">Board Member<span>Founding Partner, İdal Patent Yönetimi</span></p></div>
+      <div class="row member" data-reveal="up"><i>v.</i><h3>Mustafa Çakır</h3><p class="role">Board Member<span>Founding Partner, Patent Effect</span></p></div>
     </div>
   </div>
   <div class="band" data-reveal="scale">
@@ -519,6 +524,9 @@ main section[id]{scroll-margin-top:56px}
       <h3 data-reveal="up">Accommodation</h3>
       <p class="muted" data-reveal="up">Conference hotels and booking details will follow.</p>
       <span class="soon" data-reveal="up">Details to follow</span>
+      <h3 data-reveal="up" style="margin-top:clamp(22px,3vw,40px);padding-top:clamp(22px,3vw,40px);border-top:1px solid var(--paper-line)">Accompanying persons</h3>
+      <p class="muted" data-reveal="up">Partners and guests of delegates are welcome to join the conference dinners. Dinner tickets are available at cost: €250 + VAT per dinner.</p>
+      <span class="soon" data-reveal="up">Booking details to follow</span>
     </div>
   </div>
 </section>
@@ -559,10 +567,15 @@ main section[id]{scroll-margin-top:56px}
         <a class="web" href="https://www.les-pan2027.org" target="_blank" rel="noopener">www.les-pan2027.org</a>
       </div>
       <div class="c2" data-reveal="up">
-        <span class="label" style="color:var(--amber)">Dalya MICE Travel Agency</span>
+        <span class="label" style="color:var(--amber)">Payment &amp; Logistics</span>
         <p class="person">Ferhat Ebret</p>
+        <p class="org">Dalya MICE Travel Agency</p>
         <a class="reach" href="tel:+905305139115">+90 530 513 91 15</a>
         <a class="reach" href="mailto:ferhat@dalyatur.com">ferhat@dalyatur.com</a>
+      </div>
+      <div class="c3" data-reveal="up">
+        <span class="label" style="color:var(--amber)">Programme &amp; Sponsorship</span>
+        <a class="reach" href="mailto:les_yk@gun.av.tr">les_yk@gun.av.tr</a>
       </div>
     </div>
   </div>
