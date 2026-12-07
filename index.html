@@ -397,6 +397,51 @@ main section[id]{scroll-margin-top:56px}
   .ghost{font-size:min(4.6rem,18vw)}
   .when strong{white-space:normal}
 }
+
+/* ---------- registration fees: a ledger, with the period in force set in navy ---------- */
+.fees{margin-top:clamp(64px,8vw,120px)}
+.fees-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;row-gap:12px}
+.fees-head h3{grid-column:1/6}
+.fees-head p{grid-column:7/13;max-width:34em}
+.fee-track{position:relative;display:flex;gap:3px;height:5px;margin-top:clamp(26px,3vw,40px)}
+.fee-track i{background:var(--paper-line)}
+.fee-track i.is-past{background:var(--on-paper-muted)}
+.fee-track i.is-now{background:#c4560b}
+.fee-track b{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--on-paper);box-shadow:0 0 0 4px var(--paper);display:none}
+.fee-table{margin-top:clamp(18px,2vw,26px)}
+.fee-row{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);column-gap:24px;align-items:center;padding:clamp(22px,2.6vw,38px) clamp(16px,2.2vw,34px);border-top:1px solid var(--paper-line)}
+.fee-row:last-child{border-bottom:1px solid var(--paper-line)}
+.fee-cols{padding-block:12px;border-top:0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--on-paper-muted)}
+.fee-period{display:flex;align-items:baseline;gap:clamp(14px,1.8vw,26px)}
+.fee-no{font-family:var(--f-display);font-weight:500;font-size:13px;letter-spacing:.14em;color:#c4560b}
+.fee-period h4{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(1.35rem,2.1vw,1.9rem);letter-spacing:-.035em;line-height:1.1}
+.fee-period p{margin-top:6px;color:var(--on-paper-muted);font-size:15px}
+.fee-tag{display:inline-block;margin-top:12px;padding:4px 9px;border:1px solid currentColor;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.fee-price{display:flex;flex-direction:column;gap:4px}
+.fee-price strong{font-family:var(--f-display);font-weight:600;font-size:clamp(2rem,3.7vw,3.5rem);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.fee-price small{font-size:14px;color:var(--on-paper-muted);font-variant-numeric:tabular-nums}
+.fee-who{display:none;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--on-paper-muted)}
+.fee-state{position:absolute;right:clamp(16px,2.2vw,34px);top:clamp(14px,1.6vw,22px);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.fee-state:empty{display:none}
+.fee-row.is-now{background:var(--ink);color:var(--on-ink);border-color:var(--ink);border-radius:0 28px 0 0}
+.fee-row.is-now+.fee-row{border-top-color:transparent}
+.fee-row.is-now .fee-period p,.fee-row.is-now .fee-price small,.fee-row.is-now .fee-who{color:var(--on-ink-muted)}
+.fee-row.is-now .fee-no,.fee-row.is-now .fee-state{color:var(--amber)}
+.fee-row.is-past{color:var(--on-paper-muted)}
+.fee-row.is-past .fee-price strong{font-weight:400}
+.fee-row.is-past .fee-no{color:inherit}
+@media (max-width:900px){
+  .fees-head h3,.fees-head p{grid-column:1/13}
+}
+@media (max-width:700px){
+  .fee-cols{display:none}
+  .fee-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:18px;padding-inline:16px}
+  .fee-table>.fee-row:nth-child(2){border-top:1px solid var(--paper-line)}
+  .fee-period{grid-column:1/3}
+  .fee-who{display:block}
+  .fee-state{position:static;grid-column:1/3;grid-row:1}
+  .fee-row.is-now{margin-inline:-16px;padding-inline:32px;border-radius:0}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .marquee-track,.play-ring svg,.scroll-cue i{animation:none}
@@ -507,7 +552,7 @@ main section[id]{scroll-margin-top:56px}
     <div class="reg">
       <p class="chapter-no" data-reveal="left">03</p>
       <h2 class="display" data-lines><span class="line"><span>Registration &amp;</span></span><span class="line"><span><em>Accommodation</em></span></span></h2>
-      <p class="lede muted" data-reveal="up">Registration categories, fees and deadlines will be published here when registration opens.</p>
+      <p class="lede muted" data-reveal="up">Registration fees for delegates are set out below, by period.</p>
       <a class="btn" href="#contact" data-reveal="up">Contact us <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
       <div class="facts">
         <div><b data-count="2">2</b><span>Continents</span></div>
@@ -523,6 +568,43 @@ main section[id]{scroll-margin-top:56px}
       <h3 data-reveal="up" style="margin-top:clamp(22px,3vw,40px);padding-top:clamp(22px,3vw,40px);border-top:1px solid var(--paper-line)">Accompanying persons</h3>
       <p class="muted" data-reveal="up">Partners and guests of delegates are welcome to join the conference dinners. Dinner tickets are available at cost: €250 + VAT per dinner.</p>
       <span class="soon" data-reveal="up">Booking details to follow</span>
+    </div>
+  </div>
+  <div class="wrap fees" id="fees">
+    <div class="fees-head">
+      <h3 data-reveal="up">Registration fees</h3>
+      <p class="muted" data-reveal="up">Per delegate, in euros. The large figure is the fee before VAT; the total including VAT is shown beneath it.</p>
+    </div>
+    <div class="fee-track" id="feeTrack" aria-hidden="true"><i style="flex:90"></i><i style="flex:153"></i><i style="flex:60"></i><b id="feeNow"></b></div>
+    <div class="fee-table" role="table" aria-label="Registration fees by period">
+      <div class="fee-row fee-cols" role="row"><span role="columnheader">Period</span><span role="columnheader">LES member</span><span role="columnheader">Non-member</span></div>
+      <div class="fee-row" role="row" data-from="2026-12-01" data-to="2027-02-28" data-reveal="up">
+        <div class="fee-period" role="cell">
+          <b class="fee-no">01</b>
+          <div><h4>Early Bird</h4><p>1 December 2026 – 28 February 2027</p><span class="fee-tag">Non-refundable</span></div>
+        </div>
+        <div class="fee-price" role="cell"><span class="fee-who">LES member</span><strong>€800</strong><small>€960 incl. VAT</small></div>
+        <div class="fee-price" role="cell"><span class="fee-who">Non-member</span><strong>€1,100</strong><small>€1,320 incl. VAT</small></div>
+        <span class="fee-state" aria-live="off"></span>
+      </div>
+      <div class="fee-row" role="row" data-from="2027-03-01" data-to="2027-07-31" data-reveal="up">
+        <div class="fee-period" role="cell">
+          <b class="fee-no">02</b>
+          <div><h4>Regular Rate</h4><p>1 March – 31 July 2027</p></div>
+        </div>
+        <div class="fee-price" role="cell"><span class="fee-who">LES member</span><strong>€1,100</strong><small>€1,320 incl. VAT</small></div>
+        <div class="fee-price" role="cell"><span class="fee-who">Non-member</span><strong>€1,300</strong><small>€1,560 incl. VAT</small></div>
+        <span class="fee-state" aria-live="off"></span>
+      </div>
+      <div class="fee-row" role="row" data-from="2027-08-01" data-to="2027-09-29" data-reveal="up">
+        <div class="fee-period" role="cell">
+          <b class="fee-no">03</b>
+          <div><h4>Late Registration</h4><p>1 August – 29 September 2027</p></div>
+        </div>
+        <div class="fee-price" role="cell"><span class="fee-who">LES member</span><strong>€1,250</strong><small>€1,500 incl. VAT</small></div>
+        <div class="fee-price" role="cell"><span class="fee-who">Non-member</span><strong>€1,450</strong><small>€1,740 incl. VAT</small></div>
+        <span class="fee-state" aria-live="off"></span>
+      </div>
     </div>
   </div>
 </section>
@@ -608,6 +690,20 @@ main section[id]{scroll-margin-top:56px}
     cells.s.textContent=pad(s%60,2);
   }
   tick(); setInterval(tick,1000);
+
+  /* registration fees: mark the period in force and place today on the track (Istanbul time) */
+  (function(){
+    var rows=$$('.fee-row[data-from]'), segs=$$('#feeTrack i'), now=Date.now();
+    if(!rows.length)return;
+    var t=function(d,end){return new Date(d+(end?'T23:59:59+03:00':'T00:00:00+03:00')).getTime()};
+    rows.forEach(function(r,i){
+      var a=t(r.getAttribute('data-from')), b=t(r.getAttribute('data-to'),true), st=$('.fee-state',r);
+      if(now>b){r.classList.add('is-past');if(segs[i])segs[i].classList.add('is-past');st.textContent='Closed';}
+      else if(now>=a){r.classList.add('is-now');if(segs[i])segs[i].classList.add('is-now');st.textContent='Current rate';}
+    });
+    var start=t(rows[0].getAttribute('data-from')), end=t(rows[rows.length-1].getAttribute('data-to'),true), dot=$('#feeNow');
+    if(now>=start&&now<=end){dot.style.left=((now-start)/(end-start)*100).toFixed(2)+'%';dot.style.display='block';}
+  })();
 
   /* film dialog: the film is only fetched when it is opened */
   var dlg=$('#film'), fv=$('#filmVideo');
