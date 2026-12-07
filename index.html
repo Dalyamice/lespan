@@ -481,6 +481,13 @@ main section[id]{scroll-margin-top:56px}
 .stay .fee-period{align-items:center}
 #transfers .fee-period{align-items:baseline}
 .stay .fee-row{padding-block:clamp(20px,2.3vw,32px)}
+/* ---------- scientific program: the programme tool in a frame that takes the height it reports, so it never scrolls inside ---------- */
+.program-panel{margin-top:clamp(30px,4vw,56px);background:#fbf9f4;border:1px solid var(--paper-line);border-radius:0 30px 0 0;overflow:hidden;padding:clamp(6px,2vw,28px)}
+.program-panel iframe{display:block;width:100%;height:320px;border:0;color-scheme:light;background:transparent}
+#program+#registration{border-top:1px solid var(--paper-line)}
+@media (max-width:1180px){
+  .nav{display:none}.burger{display:block}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .marquee-track,.play-ring svg,.scroll-cue i{animation:none}
@@ -497,6 +504,7 @@ main section[id]{scroll-margin-top:56px}
     <nav class="nav" aria-label="Main">
       <a href="#invitation">Invitation</a>
       <a href="#committee">Committee</a>
+      <a href="#program">Scientific Program</a>
       <a href="#registration">Registration &amp; Accommodation</a>
       <a href="#tour">Tour</a>
       <a href="#contact">Contact</a>
@@ -507,9 +515,10 @@ main section[id]{scroll-margin-top:56px}
 <div class="menu" id="menu">
   <a href="#invitation"><small>01</small>Invitation</a>
   <a href="#committee"><small>02</small>Committee</a>
-  <a href="#registration"><small>03</small>Registration &amp; Accommodation</a>
-  <a href="#tour"><small>04</small>Tour</a>
-  <a href="#contact"><small>05</small>Contact</a>
+  <a href="#program"><small>03</small>Scientific Program</a>
+  <a href="#registration"><small>04</small>Registration &amp; Accommodation</a>
+  <a href="#tour"><small>05</small>Tour</a>
+  <a href="#contact"><small>06</small>Contact</a>
 </div>
 
 <main>
@@ -585,11 +594,25 @@ main section[id]{scroll-margin-top:56px}
 </section>
 
 <!-- 03 -->
+<section class="chapter paper" id="program">
+  <div class="ghost" aria-hidden="true">Program</div>
+  <div class="wrap">
+    <p class="chapter-no" data-reveal="left">03</p>
+    <h2 class="display" data-lines><span class="line"><span>Scientific</span></span><span class="line"><span><em>Program</em></span></span></h2>
+    <p class="lede muted" data-reveal="up" style="margin-top:26px">The conference sessions, day by day.</p>
+    <div class="program-panel">
+      <iframe id="programFrame" title="Scientific program of the LES Pan-European Conference 2027" data-src="https://program.dalyadigital.com/api/public/program/p_1796650771743?lang=en" scrolling="no"></iframe>
+      <noscript><p style="padding:20px"><a href="https://program.dalyadigital.com/api/public/program/p_1796650771743?lang=en" target="_blank" rel="noopener">Open the scientific program</a></p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
 <section class="chapter paper" id="registration">
   <div class="ghost" aria-hidden="true">Register</div>
   <div class="wrap reg-top">
     <div class="reg-intro">
-      <p class="chapter-no" data-reveal="left">03</p>
+      <p class="chapter-no" data-reveal="left">04</p>
       <h2 class="display" data-lines><span class="line"><span>Registration &amp;</span></span><span class="line"><span><em>Accommodation</em></span></span></h2>
       <p class="lede muted" data-reveal="up">Registration fees, hotel room rates and airport transfer prices are set out below.</p>
       <a class="btn" href="#contact" data-reveal="up">Contact us <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
@@ -694,12 +717,12 @@ main section[id]{scroll-margin-top:56px}
   </div>
 </section>
 
-<!-- 04 -->
+<!-- 05 -->
 <section class="chapter" id="tour">
   <div class="tour-pin" id="tourPin">
     <div class="wrap tour-head">
       <div>
-        <p class="chapter-no" data-reveal="left">04</p>
+        <p class="chapter-no" data-reveal="left">05</p>
         <h2 class="display" data-lines><span class="line"><span>A city to <em>tour.</em></span></span></h2>
       </div>
       <p class="muted" data-reveal="up">The tour programme will be announced. Until then, a few places the film passes through.</p>
@@ -717,12 +740,12 @@ main section[id]{scroll-margin-top:56px}
   </div>
 </section>
 
-<!-- 05 -->
+<!-- 06 -->
 <section class="chapter" id="contact">
   <div class="contact-bg"><img src="assets/bridge-dusk.webp" alt="" width="1920" height="1080" loading="lazy"></div>
   <img class="cut-cat" src="assets/cut-cat.webp" alt="A ginger street cat, sitting and looking out" width="900" height="869" loading="lazy">
   <div class="wrap">
-    <p class="chapter-no" data-reveal="left">05</p>
+    <p class="chapter-no" data-reveal="left">06</p>
     <h2 class="display" data-lines><span class="line"><span>Contact</span></span></h2>
     <div class="contact-grid">
       <div class="c1" data-reveal="up">
@@ -800,6 +823,18 @@ main section[id]{scroll-margin-top:56px}
   $('#closeFilm').addEventListener('click',closeFilm);
   dlg.addEventListener('click',function(e){if(e.target===dlg)closeFilm();});
   dlg.addEventListener('close',function(){fv.pause();});
+
+  /* scientific program: load the frame (tighter padding on phones) and size it from the height it posts */
+  (function(){
+    var pf=$('#programFrame'); if(!pf)return;
+    var ORIGIN='https://program.dalyadigital.com';
+    window.addEventListener('message',function(e){
+      if(e.origin!==ORIGIN||e.source!==pf.contentWindow)return;
+      var d=e.data;
+      if(d&&d.type==='pp-height'&&d.height>0)pf.style.height=Math.ceil(d.height)+'px';
+    });
+    pf.src=pf.getAttribute('data-src')+(window.matchMedia('(max-width:700px)').matches?'&compact=1':'');
+  })();
 
   /* menu + anchors */
   var burger=$('#burger'), menu=$('#menu');
