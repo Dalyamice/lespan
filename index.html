@@ -442,6 +442,45 @@ main section[id]{scroll-margin-top:56px}
   .fee-state{position:static;grid-column:1/3;grid-row:1}
   .fee-row.is-now{margin-inline:-16px;padding-inline:32px;border-radius:0}
 }
+
+/* ---------- registration, rearranged: title and figures, then the fees, then the practical notes ---------- */
+.reg-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:36px;align-items:end}
+.reg-intro{grid-column:1/8;display:flex;flex-direction:column;gap:26px}
+.reg-top .facts{grid-column:9/13;margin-top:0}
+.reg-top .facts b{font-size:clamp(2.6rem,4.6vw,4.6rem)}
+.fees{margin-top:clamp(44px,5vw,80px)}
+.fees-head h3{font-size:clamp(2rem,3.6vw,3.3rem)!important}
+.fee-panel{margin-top:clamp(18px,2vw,26px);background:#fbf9f4;border:1px solid var(--paper-line);border-radius:0 30px 0 0;overflow:hidden}
+.fee-table{margin-top:0}
+.fee-row{padding-inline:clamp(18px,3vw,48px)}
+.fee-row:last-child{border-bottom:0}
+.fee-row.is-now{border-radius:0}
+.fee-price strong{font-size:clamp(2.2rem,4.3vw,4.1rem)}
+.fee-price small{font-size:15px}
+.fee-period h4{font-size:clamp(1.45rem,2.3vw,2.1rem)}
+.reg-more{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:36px;align-items:center;margin-top:clamp(56px,7vw,110px)}
+.reg-more .arch{grid-column:1/5;max-width:300px;aspect-ratio:3/3.5}
+.reg-notes{grid-column:5/13;display:flex;flex-direction:column}
+.reg-note{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);column-gap:24px;align-items:start;padding-block:clamp(24px,2.8vw,40px);border-top:1px solid var(--paper-line)}
+.reg-note:last-child{border-bottom:1px solid var(--paper-line)}
+.reg-note>div{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+@media (max-width:900px){
+  .reg-intro,.reg-top .facts,.reg-more .arch,.reg-notes{grid-column:1/13}
+  .reg-note{grid-template-columns:minmax(0,1fr);row-gap:12px}
+}
+@media (max-width:700px){
+  .fee-row.is-now{margin-inline:0;padding-inline:16px}
+  .fee-row{padding-inline:16px}
+}
+
+/* accommodation rates: the same ledger, without a period in force */
+.stay{margin-top:clamp(56px,6.5vw,100px)}
+.stay-hotel{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.stay-hotel .label{color:#c4560b}
+.stay-hotel strong{font-family:var(--f-display);font-weight:600;font-size:clamp(1.35rem,2.1vw,1.9rem);letter-spacing:-.035em;line-height:1.15}
+.stay .fee-period{align-items:center}
+#transfers .fee-period{align-items:baseline}
+.stay .fee-row{padding-block:clamp(20px,2.3vw,32px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .marquee-track,.play-ring svg,.scroll-cue i{animation:none}
@@ -548,27 +587,18 @@ main section[id]{scroll-margin-top:56px}
 <!-- 03 -->
 <section class="chapter paper" id="registration">
   <div class="ghost" aria-hidden="true">Register</div>
-  <div class="wrap grid">
-    <div class="reg">
+  <div class="wrap reg-top">
+    <div class="reg-intro">
       <p class="chapter-no" data-reveal="left">03</p>
       <h2 class="display" data-lines><span class="line"><span>Registration &amp;</span></span><span class="line"><span><em>Accommodation</em></span></span></h2>
-      <p class="lede muted" data-reveal="up">Registration fees for delegates are set out below, by period.</p>
+      <p class="lede muted" data-reveal="up">Registration fees, hotel room rates and airport transfer prices are set out below.</p>
       <a class="btn" href="#contact" data-reveal="up">Contact us <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
-      <div class="facts">
+    </div>
+    <div class="facts">
         <div><b data-count="2">2</b><span>Continents</span></div>
         <div><b data-count="1">1</b><span>City</span></div>
         <div><b data-count="3">3</b><span>Days</span></div>
       </div>
-    </div>
-    <div class="acc">
-      <div class="arch" data-reveal="mask-up"><img src="assets/terrace.webp" alt="Delegates talking on a rooftop terrace above the Bosphorus at sunset" width="1920" height="842" loading="lazy"></div>
-      <h3 data-reveal="up">Accommodation</h3>
-      <p class="muted" data-reveal="up">Conference hotels and booking details will follow.</p>
-      <span class="soon" data-reveal="up">Details to follow</span>
-      <h3 data-reveal="up" style="margin-top:clamp(22px,3vw,40px);padding-top:clamp(22px,3vw,40px);border-top:1px solid var(--paper-line)">Accompanying persons</h3>
-      <p class="muted" data-reveal="up">Partners and guests of delegates are welcome to join the conference dinners. Dinner tickets are available at cost: €250 + VAT per dinner.</p>
-      <span class="soon" data-reveal="up">Booking details to follow</span>
-    </div>
   </div>
   <div class="wrap fees" id="fees">
     <div class="fees-head">
@@ -576,7 +606,7 @@ main section[id]{scroll-margin-top:56px}
       <p class="muted" data-reveal="up">Per delegate, in euros. The large figure is the fee before VAT; the total including VAT is shown beneath it.</p>
     </div>
     <div class="fee-track" id="feeTrack" aria-hidden="true"><i style="flex:90"></i><i style="flex:153"></i><i style="flex:60"></i><b id="feeNow"></b></div>
-    <div class="fee-table" role="table" aria-label="Registration fees by period">
+    <div class="fee-panel"><div class="fee-table" role="table" aria-label="Registration fees by period">
       <div class="fee-row fee-cols" role="row"><span role="columnheader">Period</span><span role="columnheader">LES member</span><span role="columnheader">Non-member</span></div>
       <div class="fee-row" role="row" data-from="2026-12-01" data-to="2027-02-28" data-reveal="up">
         <div class="fee-period" role="cell">
@@ -604,6 +634,61 @@ main section[id]{scroll-margin-top:56px}
         <div class="fee-price" role="cell"><span class="fee-who">LES member</span><strong>€1,250</strong><small>€1,500 incl. VAT</small></div>
         <div class="fee-price" role="cell"><span class="fee-who">Non-member</span><strong>€1,450</strong><small>€1,740 incl. VAT</small></div>
         <span class="fee-state" aria-live="off"></span>
+      </div>
+    </div></div>
+  </div>
+  <div class="wrap fees stay" id="stay">
+    <div class="fees-head">
+      <h3 data-reveal="up">Accommodation rates</h3>
+      <p class="stay-hotel" data-reveal="up"><span class="label">Hotel</span><strong>InterContinental Istanbul</strong><span class="muted">Per night, in euros. Breakfast included, VAT excluded.</span></p>
+    </div>
+    <div class="fee-panel">
+      <div class="fee-table" role="table" aria-label="Room rates at InterContinental Istanbul">
+        <div class="fee-row fee-cols" role="row"><span role="columnheader">Room type</span><span role="columnheader">Single room</span><span role="columnheader">Double room</span></div>
+        <div class="fee-row" role="row" data-reveal="up">
+          <div class="fee-period" role="cell"><b class="fee-no">01</b><div><h4>Classic City View</h4></div></div>
+          <div class="fee-price" role="cell"><span class="fee-who">Single room</span><strong>€255</strong></div>
+          <div class="fee-price" role="cell"><span class="fee-who">Double room</span><strong>€280</strong></div>
+        </div>
+        <div class="fee-row" role="row" data-reveal="up">
+          <div class="fee-period" role="cell"><b class="fee-no">02</b><div><h4>Classic Sea View</h4></div></div>
+          <div class="fee-price" role="cell"><span class="fee-who">Single room</span><strong>€305</strong></div>
+          <div class="fee-price" role="cell"><span class="fee-who">Double room</span><strong>€330</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap fees stay" id="transfers">
+    <div class="fees-head">
+      <h3 data-reveal="up">Airport transfers</h3>
+      <p class="muted" data-reveal="up">One way, in euros. The large figure is the price before VAT; the total including VAT is shown beneath it.</p>
+    </div>
+    <div class="fee-panel">
+      <div class="fee-table" role="table" aria-label="Airport transfer prices, one way">
+        <div class="fee-row fee-cols" role="row"><span role="columnheader">Airport</span><span role="columnheader">Airport → Hotel</span><span role="columnheader">Hotel → Airport</span></div>
+        <div class="fee-row" role="row" data-reveal="up">
+          <div class="fee-period" role="cell"><b class="fee-no">01</b><div><h4>Istanbul Airport</h4><p>IST</p></div></div>
+          <div class="fee-price" role="cell"><span class="fee-who">Airport → Hotel</span><strong>€95</strong><small>€114 incl. VAT</small></div>
+          <div class="fee-price" role="cell"><span class="fee-who">Hotel → Airport</span><strong>€95</strong><small>€114 incl. VAT</small></div>
+        </div>
+        <div class="fee-row" role="row" data-reveal="up">
+          <div class="fee-period" role="cell"><b class="fee-no">02</b><div><h4>Sabiha Gökçen Airport</h4><p>SAW</p></div></div>
+          <div class="fee-price" role="cell"><span class="fee-who">Airport → Hotel</span><strong>€115</strong><small>€138 incl. VAT</small></div>
+          <div class="fee-price" role="cell"><span class="fee-who">Hotel → Airport</span><strong>€115</strong><small>€138 incl. VAT</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap reg-more">
+    <div class="arch" data-reveal="mask-up"><img src="assets/terrace.webp" alt="Delegates talking on a rooftop terrace above the Bosphorus at sunset" width="1920" height="842" loading="lazy"></div>
+    <div class="reg-notes">
+      <div class="reg-note" data-reveal="up">
+        <h3>Accommodation</h3>
+        <div><p class="muted">Rooms are at the InterContinental Istanbul. Booking details will follow.</p><span class="soon">Booking details to follow</span></div>
+      </div>
+      <div class="reg-note" data-reveal="up">
+        <h3>Accompanying persons</h3>
+        <div><p class="muted">Partners and guests of delegates are welcome to join the conference dinners. Dinner tickets are available at cost: €250 + VAT per dinner.</p><span class="soon">Booking details to follow</span></div>
       </div>
     </div>
   </div>
