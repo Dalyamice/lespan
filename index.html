@@ -488,6 +488,11 @@ main section[id]{scroll-margin-top:56px}
 @media (max-width:1180px){
   .nav{display:none}.burger{display:block}
 }
+/* registration: the online module first, contact beside it */
+.reg-actions{display:flex;flex-wrap:wrap;gap:14px}
+#registration.paper .btn-solid{z-index:0;background:#c4560b;color:var(--paper)}
+#registration.paper .btn-solid::before{background:var(--ink)}
+#registration.paper .btn-solid:hover{color:var(--paper)}
 /* ---------- tours: four photo cards; each opens its itinerary in a dialog ---------- */
 .tour-banner{position:relative;height:clamp(240px,34vw,520px);overflow:hidden}
 .tour-banner img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
@@ -686,7 +691,10 @@ dialog.tourdlg::backdrop{background:rgba(16,26,71,.82)}
       <p class="chapter-no" data-reveal="left">04</p>
       <h2 class="display" data-lines><span class="line"><span>Registration &amp;</span></span><span class="line"><span><em>Accommodation</em></span></span></h2>
       <p class="lede muted" data-reveal="up">Registration fees, hotel room rates and airport transfer prices are set out below.</p>
-      <a class="btn" href="#contact" data-reveal="up">Contact us <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+      <div class="reg-actions" data-reveal="up">
+        <a class="btn btn-solid" href="https://registration.dalyadigital.com/les-pan-european-conference-2027/" target="_blank" rel="noopener">Register online <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+        <a class="btn" href="#contact">Contact us <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+      </div>
     </div>
     <div class="facts">
         <div><b data-count="2">2</b><span>Continents</span></div>
@@ -797,14 +805,14 @@ dialog.tourdlg::backdrop{background:rgba(16,26,71,.82)}
         <p class="chapter-no" data-reveal="left">05</p>
         <h2 class="display" data-lines><span class="line"><span>A city to <em>tour.</em></span></span></h2>
       </div>
-      <p class="muted" data-reveal="up">Four full-day private tours of Istanbul for delegates and their guests, before and after the conference: 27 and 28 September, 2 and 3 October 2027. Each tour runs with a minimum of 10 and a maximum of 15 guests.</p>
+      <p class="muted" data-reveal="up">Four full-day private tours of Istanbul for delegates and their guests, before and after the conference, on 27 and 28 September and on 2 and 3 October 2027. Each tour runs from 09:30 to 17:00, with a minimum of 10 and a maximum of 15 guests.</p>
     </div>
     <div class="wrap">
       <div class="tcards">
         <button class="tcard" type="button" data-tour="t1" aria-haspopup="dialog" data-reveal="up">
           <span class="tcard-pic"><img src="assets/tour-sultanahmet.webp" alt="Hagia Sophia and the Blue Mosque across Sultanahmet Square at sunset" width="1024" height="1024" loading="lazy" style="object-position:50% 40%"></span>
           <span class="tcard-in">
-            <span class="tcard-no">Tour 01 · Full day</span>
+            <span class="tcard-no">Tour 01 · Full day · 09:30–17:00</span>
             <span class="tcard-name">Byzantine &amp; Ottoman Relics</span>
             <span class="tcard-sum">A full day in Sultanahmet, the heart of the Old City: the great monuments of two empires.</span>
             <span class="tcard-row"><span class="tcard-price"><strong>€200</strong><small>per person, VAT included</small></span><span class="tcard-go">View itinerary <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></span></span>
@@ -813,7 +821,7 @@ dialog.tourdlg::backdrop{background:rgba(16,26,71,.82)}
         <button class="tcard" type="button" data-tour="t2" aria-haspopup="dialog" data-reveal="up">
           <span class="tcard-pic"><img src="assets/tour-bosphorus.webp" alt="The Bosphorus and its bridge, with boats crossing the strait" width="1600" height="1068" loading="lazy" style="object-position:50% 55%"></span>
           <span class="tcard-in">
-            <span class="tcard-no">Tour 02 · Full day</span>
+            <span class="tcard-no">Tour 02 · Full day · 09:30–17:00</span>
             <span class="tcard-name">İstanbul Gold Combo</span>
             <span class="tcard-sum">The Bosphorus by boat in the morning, the classics of the Old City in the afternoon.</span>
             <span class="tcard-row"><span class="tcard-price"><strong>€225</strong><small>per person, VAT included</small></span><span class="tcard-go">View itinerary <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></span></span>
@@ -822,7 +830,7 @@ dialog.tourdlg::backdrop{background:rgba(16,26,71,.82)}
         <button class="tcard" type="button" data-tour="t3" aria-haspopup="dialog" data-reveal="up">
           <span class="tcard-pic"><img src="assets/tour-dolmabahce.webp" alt="Dolmabahçe Palace seen from the Bosphorus" width="1600" height="1067" loading="lazy" style="object-position:50% 70%"></span>
           <span class="tcard-in">
-            <span class="tcard-no">Tour 03 · Full day</span>
+            <span class="tcard-no">Tour 03 · Full day · 09:30–17:00</span>
             <span class="tcard-name">Bosphorus Cruise, Dolmabahçe Palace &amp; Two Continents</span>
             <span class="tcard-sum">A cruise along the Bosphorus, the last palace of the Sultans, then across the bridge to Asia.</span>
             <span class="tcard-row"><span class="tcard-price"><strong>€220</strong><small>per person, VAT included</small></span><span class="tcard-go">View itinerary <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></span></span>
@@ -831,7 +839,7 @@ dialog.tourdlg::backdrop{background:rgba(16,26,71,.82)}
         <button class="tcard" type="button" data-tour="t4" aria-haspopup="dialog" data-reveal="up">
           <span class="tcard-pic"><img src="assets/tour-buyukada.webp" alt="A cobbled street of wooden mansions and bougainvillea on Büyükada, the sea beyond" width="1344" height="756" loading="lazy" style="object-position:50% 50%"></span>
           <span class="tcard-in">
-            <span class="tcard-no">Tour 04 · Full day</span>
+            <span class="tcard-no">Tour 04 · Full day · 09:30–17:00</span>
             <span class="tcard-name">Princes’ Islands</span>
             <span class="tcard-sum">By boat across the Marmara Sea to Büyükada: lunch on the island and a tour among its pinewoods and wooden mansions.</span>
             <span class="tcard-row"><span class="tcard-price"><strong>€150</strong><small>per person, VAT included</small></span><span class="tcard-go">View itinerary <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></span></span>
@@ -839,8 +847,8 @@ dialog.tourdlg::backdrop{background:rgba(16,26,71,.82)}
         </button>
       </div>
       <div class="trips-foot">
-        <a class="btn" href="#registration">Book a tour <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
-        <p>All tours include round-trip transfers from and to central hotels, an English-speaking professional guide and VAT. Tours are booked together with your conference registration.</p>
+        <a class="btn" href="https://registration.dalyadigital.com/les-pan-european-conference-2027/" target="_blank" rel="noopener">Book a tour <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+        <p>All tours include round-trip transfers from and to central hotels, an English-speaking professional guide and VAT. Tours can be booked together with your conference registration.</p>
       </div>
     </div>
   </div>
@@ -888,7 +896,7 @@ dialog.tourdlg::backdrop{background:rgba(16,26,71,.82)}
 </dialog>
 
 <dialog class="tourdlg" id="t1" aria-labelledby="t1-h">
-  <div class="tourdlg-bar"><span>Tour 01 · Full day</span><button type="button" data-close>Close ✕</button></div>
+  <div class="tourdlg-bar"><span>Tour 01 · Full day · 09:30–17:00</span><button type="button" data-close>Close ✕</button></div>
   <div class="tourdlg-pic"><img src="assets/tour-sultanahmet.webp" alt="" width="1024" height="1024" loading="lazy" style="object-position:50% 40%"></div>
   <div class="tourdlg-in">
     <div class="tourdlg-head"><div><h3 id="t1-h">Byzantine &amp; Ottoman Relics</h3></div><p class="tourdlg-price"><strong>€200</strong><small>per person, VAT included</small></p></div>
@@ -904,11 +912,11 @@ dialog.tourdlg::backdrop{background:rgba(16,26,71,.82)}
       <p class="seen">Viewed during the tour: Galata Bridge · Golden Horn · Maiden’s Tower</p>
     </div>
     <dl class="tourdlg-terms"><div><dt>Included</dt><dd>Round-trip transfers from and to central hotels, transportation, English-speaking professional guide, VAT.</dd></div><div><dt>Not included</dt><dd>Museum entrance fees and lunch.</dd></div><div><dt>Group size</dt><dd>Private tour, minimum 10 and maximum 15 guests.</dd></div></dl>
-    <a class="btn" href="#registration">Book this tour <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+    <a class="btn" href="https://registration.dalyadigital.com/les-pan-european-conference-2027/" target="_blank" rel="noopener">Book this tour <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
   </div>
 </dialog>
 <dialog class="tourdlg" id="t2" aria-labelledby="t2-h">
-  <div class="tourdlg-bar"><span>Tour 02 · Full day</span><button type="button" data-close>Close ✕</button></div>
+  <div class="tourdlg-bar"><span>Tour 02 · Full day · 09:30–17:00</span><button type="button" data-close>Close ✕</button></div>
   <div class="tourdlg-pic"><img src="assets/tour-bosphorus.webp" alt="" width="1600" height="1068" loading="lazy" style="object-position:50% 55%"></div>
   <div class="tourdlg-in">
     <div class="tourdlg-head"><div><h3 id="t2-h">İstanbul Gold Combo</h3><p class="tourdlg-sub">Bosphorus Cruise &amp; İstanbul Classics</p></div><p class="tourdlg-price"><strong>€225</strong><small>per person, VAT included</small></p></div>
@@ -926,11 +934,11 @@ dialog.tourdlg::backdrop{background:rgba(16,26,71,.82)}
       <p class="seen">Viewed from the boat: Imperial Gardens of the Royal Yıldız Palace · Bosphorus Bridge, connecting Europe and Asia · Beylerbeyi Palace</p>
     </div>
     <dl class="tourdlg-terms"><div><dt>Included</dt><dd>Round-trip transfers from and to central hotels, transportation, English-speaking professional guide, Bosphorus cruise, VAT.</dd></div><div><dt>Not included</dt><dd>Museum entrance fees and lunch.</dd></div><div><dt>Group size</dt><dd>Private tour, minimum 10 and maximum 15 guests.</dd></div></dl>
-    <a class="btn" href="#registration">Book this tour <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+    <a class="btn" href="https://registration.dalyadigital.com/les-pan-european-conference-2027/" target="_blank" rel="noopener">Book this tour <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
   </div>
 </dialog>
 <dialog class="tourdlg" id="t3" aria-labelledby="t3-h">
-  <div class="tourdlg-bar"><span>Tour 03 · Full day</span><button type="button" data-close>Close ✕</button></div>
+  <div class="tourdlg-bar"><span>Tour 03 · Full day · 09:30–17:00</span><button type="button" data-close>Close ✕</button></div>
   <div class="tourdlg-pic"><img src="assets/tour-dolmabahce.webp" alt="" width="1600" height="1067" loading="lazy" style="object-position:50% 70%"></div>
   <div class="tourdlg-in">
     <div class="tourdlg-head"><div><h3 id="t3-h">Bosphorus Cruise, Dolmabahçe Palace &amp; Two Continents</h3><p class="tourdlg-sub">From Europe to Asia</p></div><p class="tourdlg-price"><strong>€220</strong><small>per person, VAT included</small></p></div>
@@ -947,11 +955,11 @@ dialog.tourdlg::backdrop{background:rgba(16,26,71,.82)}
       <p class="seen">Viewed from the boat: Imperial Gardens of the Royal Yıldız Palace · Bosphorus Bridge, connecting Europe and Asia · Beylerbeyi Palace</p>
     </div>
     <dl class="tourdlg-terms"><div><dt>Included</dt><dd>Round-trip transfers from and to central hotels, transportation, English-speaking professional guide, Bosphorus cruise, VAT.</dd></div><div><dt>Not included</dt><dd>Museum entrance fees and lunch.</dd></div><div><dt>Group size</dt><dd>Private tour, minimum 10 and maximum 15 guests.</dd></div></dl>
-    <a class="btn" href="#registration">Book this tour <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+    <a class="btn" href="https://registration.dalyadigital.com/les-pan-european-conference-2027/" target="_blank" rel="noopener">Book this tour <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
   </div>
 </dialog>
 <dialog class="tourdlg" id="t4" aria-labelledby="t4-h">
-  <div class="tourdlg-bar"><span>Tour 04 · Full day</span><button type="button" data-close>Close ✕</button></div>
+  <div class="tourdlg-bar"><span>Tour 04 · Full day · 09:30–17:00</span><button type="button" data-close>Close ✕</button></div>
   <div class="tourdlg-pic"><img src="assets/tour-buyukada.webp" alt="" width="1344" height="756" loading="lazy" style="object-position:50% 50%"></div>
   <div class="tourdlg-in">
     <div class="tourdlg-head"><div><h3 id="t4-h">Princes’ Islands</h3></div><p class="tourdlg-price"><strong>€150</strong><small>per person, VAT included</small></p></div>
@@ -964,7 +972,7 @@ dialog.tourdlg::backdrop{background:rgba(16,26,71,.82)}
       <p class="seen">Viewed from the boat: Topkapı Palace · Maiden’s Tower · Üsküdar</p>
     </div>
     <dl class="tourdlg-terms"><div><dt>Included</dt><dd>Round-trip transfers from and to central hotels, English-speaking professional guide, round-trip cruise, eco-friendly car tour, lunch, VAT.</dd></div><div><dt>Group size</dt><dd>Private tour, minimum 10 and maximum 15 guests.</dd></div></dl>
-    <a class="btn" href="#registration">Book this tour <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+    <a class="btn" href="https://registration.dalyadigital.com/les-pan-european-conference-2027/" target="_blank" rel="noopener">Book this tour <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
   </div>
 </dialog>
 
